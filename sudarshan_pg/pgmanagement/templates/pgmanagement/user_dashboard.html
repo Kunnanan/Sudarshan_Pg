@@ -1,0 +1,800 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard - Sudarshan PG</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#1E3A8A',
+                            green: '#10B981',
+                            dark: '#0F172A',
+                            light: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col">
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
+                    flex justify-between items-center h-16">
+
+            <a href="{% url 'home' %}"
+               class="text-2xl font-bold text-blue-900 flex items-center gap-2">
+
+                🏠 Sudarshan PG
+
+            </a>
+
+
+            <div class="flex items-center space-x-6 font-medium">
+
+                <a href="{% url 'home' %}"
+                   class="hover:text-blue-600 transition">
+
+                    Home
+
+                </a>
+
+
+                <a href="{% url 'contact' %}"
+                   class="hover:text-blue-600 transition">
+
+                    Contact
+
+                </a>
+
+
+                <a href="{% url 'user_logout' %}"
+                   class="px-4 py-2 border border-red-500
+                          text-red-500 rounded-lg
+                          hover:bg-red-50 transition
+                          text-sm font-semibold">
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <main class="max-w-6xl mx-auto w-full pt-28 pb-16 px-6 flex-grow">
+
+
+        <!-- HEADER -->
+
+        <div class="bg-white p-8 rounded-2xl shadow-sm
+                    border border-gray-200 mb-8
+                    flex flex-wrap justify-between
+                    items-center gap-4">
+
+            <div>
+
+                <h1 class="text-3xl font-extrabold text-gray-900 mb-1">
+
+                    Welcome,
+                    <span class="text-blue-900">
+                        {{ user.username }}
+                    </span>
+
+                </h1>
+
+
+                <p class="text-gray-500 text-sm">
+
+                    Manage your PG profile, rent payments,
+                    and complaints.
+
+                </p>
+
+            </div>
+
+
+            <div class="flex gap-3">
+
+                <a href="{% url 'pay_rent' %}"
+                   class="bg-blue-900 hover:bg-blue-800
+                          text-white px-5 py-2.5 rounded-lg
+                          font-semibold text-sm transition shadow">
+
+                    💳 Pay Rent
+
+                </a>
+
+
+                <a href="{% url 'complaints' %}"
+                   class="bg-amber-600 hover:bg-amber-500
+                          text-white px-5 py-2.5 rounded-lg
+                          font-semibold text-sm transition shadow">
+
+                    ⚠️ Raise Complaint
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= MAIN GRID ================= -->
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+
+            <!-- ================= PROFILE ================= -->
+
+            <div class="md:col-span-1
+                        bg-white p-6 rounded-2xl
+                        shadow-sm border border-gray-200 h-fit">
+
+
+                <div class="flex items-center justify-between
+                            border-b pb-4 mb-4">
+
+                    <h2 class="text-lg font-bold text-gray-900
+                               flex items-center gap-2">
+
+                        👤 My Profile
+
+                    </h2>
+
+
+                    <span class="text-xs bg-blue-100
+                                 text-blue-800 px-2.5 py-1
+                                 rounded-full font-semibold">
+
+                        Tenant
+
+                    </span>
+
+                </div>
+
+
+                {% if tenant %}
+
+                    <div class="space-y-3 text-sm">
+
+
+                        <div class="flex justify-between
+                                    border-b pb-2 gap-4">
+
+                            <span class="text-gray-500">
+                                Full Name
+                            </span>
+
+                            <span class="font-semibold
+                                         text-gray-900 text-right">
+
+                                {{ tenant.name }}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="flex justify-between
+                                    border-b pb-2 gap-4">
+
+                            <span class="text-gray-500">
+                                Room No
+                            </span>
+
+                            <span class="font-semibold
+                                         text-gray-900">
+
+                                {{ tenant.room_number }}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="flex justify-between
+                                    border-b pb-2 gap-4">
+
+                            <span class="text-gray-500">
+                                Phone
+                            </span>
+
+                            <span class="font-semibold
+                                         text-gray-900">
+
+                                {{ tenant.phone }}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="flex justify-between
+                                    border-b pb-2 gap-4">
+
+                            <span class="text-gray-500">
+                                Email
+                            </span>
+
+                            <span class="font-semibold
+                                         text-gray-900 text-right
+                                         break-all">
+
+                                {% if tenant.email %}
+
+                                    {{ tenant.email }}
+
+                                {% elif tenant.user %}
+
+                                    {{ tenant.user.email }}
+
+                                {% else %}
+
+                                    Not Available
+
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="flex justify-between
+                                    border-b pb-2 gap-4">
+
+                            <span class="text-gray-500">
+                                Monthly Rent
+                            </span>
+
+                            <span class="font-semibold
+                                         text-green-600">
+
+                                ₹{{ tenant.rent_amount }}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="flex justify-between
+                                    pt-1 gap-4">
+
+                            <span class="text-gray-500">
+                                Joined On
+                            </span>
+
+                            <span class="font-semibold
+                                         text-gray-900">
+
+                                {{ tenant.joining_date }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <div class="text-center py-6">
+
+                        <div class="text-4xl mb-3">
+                            📋
+                        </div>
+
+                        <h3 class="font-bold
+                                   text-gray-800 mb-1">
+
+                            Profile Not Available
+
+                        </h3>
+
+                        <p class="text-xs text-gray-500
+                                  leading-relaxed">
+
+                            Your tenant profile has not been
+                            created yet. Please contact
+                            Sudarshan PG management.
+
+                        </p>
+
+                    </div>
+
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- ================= RIGHT SIDE ================= -->
+
+            <div class="md:col-span-2 space-y-8">
+
+
+                <!-- ================= PAYMENT HISTORY ================= -->
+
+                <div class="bg-white p-6 rounded-2xl
+                            shadow-sm border border-gray-200">
+
+
+                    <div class="flex items-center
+                                justify-between
+                                border-b pb-4 mb-4">
+
+                        <h2 class="text-lg font-bold
+                                   text-gray-900
+                                   flex items-center gap-2">
+
+                            💳 Payment History
+
+                        </h2>
+
+
+                        <a href="{% url 'pay_rent' %}"
+                           class="text-sm font-semibold
+                                  text-blue-900 hover:underline">
+
+                            + New Payment
+
+                        </a>
+
+                    </div>
+
+
+                    {% if payments %}
+
+
+                        <div class="overflow-x-auto">
+
+                            <table class="w-full text-left
+                                          text-sm text-gray-600">
+
+
+                                <thead class="text-xs text-gray-700
+                                              uppercase bg-gray-50
+                                              border-b">
+
+                                    <tr>
+
+                                        <th class="py-3 px-4">
+                                            Amount
+                                        </th>
+
+                                        <th class="py-3 px-4">
+                                            Month
+                                        </th>
+
+                                        <th class="py-3 px-4">
+                                            Date
+                                        </th>
+
+                                        <th class="py-3 px-4">
+                                            Method
+                                        </th>
+
+                                        <th class="py-3 px-4">
+                                            Status
+                                        </th>
+
+                                        <th class="py-3 px-4">
+                                            Receipt
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody>
+
+
+                                    {% for payment in payments %}
+
+
+                                        <tr class="border-b
+                                                   hover:bg-gray-50">
+
+
+                                            <!-- AMOUNT -->
+
+                                            <td class="py-3 px-4
+                                                       font-semibold
+                                                       text-gray-900">
+
+                                                ₹{{ payment.amount }}
+
+                                            </td>
+
+
+                                            <!-- MONTH -->
+
+                                            <td class="py-3 px-4">
+
+                                                {{ payment.month }}
+
+                                            </td>
+
+
+                                            <!-- DATE -->
+
+                                            <td class="py-3 px-4">
+
+                                                {{ payment.payment_date }}
+
+                                            </td>
+
+
+                                            <!-- METHOD -->
+
+                                            <td class="py-3 px-4">
+
+                                                {{ payment.payment_method|default:"-" }}
+
+                                            </td>
+
+
+                                            <!-- STATUS -->
+
+                                            <td class="py-3 px-4">
+
+
+                                                {% if payment.status == "Paid" or payment.status == "Success" or payment.status == "Successful" %}
+
+
+                                                    <span class="px-2.5 py-1
+                                                                 rounded-full
+                                                                 text-xs
+                                                                 font-semibold
+                                                                 bg-green-100
+                                                                 text-green-800">
+
+                                                        ✓ Paid
+
+                                                    </span>
+
+
+                                                {% elif payment.status == "Pending" %}
+
+
+                                                    <span class="px-2.5 py-1
+                                                                 rounded-full
+                                                                 text-xs
+                                                                 font-semibold
+                                                                 bg-yellow-100
+                                                                 text-yellow-800">
+
+                                                        ⏳ Pending
+
+                                                    </span>
+
+
+                                                {% elif payment.status == "Failed" %}
+
+
+                                                    <span class="px-2.5 py-1
+                                                                 rounded-full
+                                                                 text-xs
+                                                                 font-semibold
+                                                                 bg-red-100
+                                                                 text-red-800">
+
+                                                        ✕ Failed
+
+                                                    </span>
+
+
+                                                {% else %}
+
+
+                                                    <span class="px-2.5 py-1
+                                                                 rounded-full
+                                                                 text-xs
+                                                                 font-semibold
+                                                                 bg-gray-100
+                                                                 text-gray-800">
+
+                                                        {{ payment.status|default:"Unknown" }}
+
+                                                    </span>
+
+
+                                                {% endif %}
+
+
+                                            </td>
+
+
+                                            <!-- RECEIPT -->
+
+                                            <td class="py-3 px-4">
+
+
+                                                {% if payment.status == "Paid" or payment.status == "Success" or payment.status == "Successful" %}
+
+                                                    {% if payment.receipt_number %}
+
+                                                        <a href="{% url 'payment_receipt' payment.id %}"
+                                                           class="text-blue-700
+                                                                  hover:text-blue-900
+                                                                  hover:underline
+                                                                  font-semibold">
+
+                                                            View Receipt
+
+                                                        </a>
+
+                                                    {% endif %}
+
+                                                {% else %}
+
+                                                    <span class="text-gray-400">
+                                                        -
+                                                    </span>
+
+                                                {% endif %}
+
+
+                                            </td>
+
+
+                                        </tr>
+
+
+                                    {% endfor %}
+
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                    {% else %}
+
+
+                        <div class="text-center py-8">
+
+                            <div class="text-4xl mb-3">
+                                💳
+                            </div>
+
+                            <p class="text-sm text-gray-500">
+
+                                No payment records found.
+
+                            </p>
+
+
+                            <a href="{% url 'pay_rent' %}"
+                               class="inline-block mt-4
+                                      bg-blue-900
+                                      hover:bg-blue-800
+                                      text-white px-5 py-2
+                                      rounded-lg text-sm
+                                      font-semibold">
+
+                                Pay Rent
+
+                            </a>
+
+                        </div>
+
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- ================= COMPLAINTS ================= -->
+
+                <div class="bg-white p-6 rounded-2xl
+                            shadow-sm border border-gray-200">
+
+
+                    <div class="flex items-center
+                                justify-between
+                                border-b pb-4 mb-4">
+
+
+                        <h2 class="text-lg font-bold
+                                   text-gray-900
+                                   flex items-center gap-2">
+
+                            ⚠️ My Complaints
+
+                        </h2>
+
+
+                        <a href="{% url 'complaints' %}"
+                           class="text-sm font-semibold
+                                  text-amber-600 hover:underline">
+
+                            + Raise Complaint
+
+                        </a>
+
+                    </div>
+
+
+                    {% if complaints %}
+
+
+                        <div class="space-y-3">
+
+
+                            {% for complaint in complaints %}
+
+
+                                <div class="p-4 rounded-xl
+                                            border border-gray-100
+                                            bg-gray-50
+                                            flex justify-between
+                                            items-start gap-4">
+
+
+                                    <div>
+
+
+                                        <h4 class="font-semibold
+                                                   text-gray-900
+                                                   text-sm mb-1">
+
+                                            {% if complaint.title %}
+
+                                                {{ complaint.title }}
+
+                                            {% elif complaint.subject %}
+
+                                                {{ complaint.subject }}
+
+                                            {% else %}
+
+                                                Complaint
+
+                                            {% endif %}
+
+                                        </h4>
+
+
+                                        <p class="text-xs
+                                                  text-gray-600 mb-2">
+
+                                            {{ complaint.description }}
+
+                                        </p>
+
+
+                                        <span class="text-xs
+                                                     text-gray-400">
+
+                                            {{ complaint.created_at }}
+
+                                        </span>
+
+
+                                    </div>
+
+
+                                    <span class="text-xs
+                                                 font-semibold
+                                                 px-2.5 py-1
+                                                 rounded-full
+                                                 whitespace-nowrap
+
+                                        {% if complaint.status == 'Resolved' %}
+
+                                            bg-green-100 text-green-800
+
+                                        {% elif complaint.status == 'Rejected' %}
+
+                                            bg-red-100 text-red-800
+
+                                        {% else %}
+
+                                            bg-amber-100 text-amber-800
+
+                                        {% endif %}">
+
+                                        {{ complaint.status|default:"Pending" }}
+
+                                    </span>
+
+
+                                </div>
+
+
+                            {% endfor %}
+
+
+                        </div>
+
+
+                    {% else %}
+
+
+                        <div class="text-center py-6">
+
+                            <div class="text-4xl mb-3">
+                                ⚠️
+                            </div>
+
+                            <p class="text-sm text-gray-500">
+
+                                No complaints raised yet.
+
+                            </p>
+
+
+                            <a href="{% url 'complaints' %}"
+                               class="inline-block mt-4
+                                      bg-amber-600
+                                      hover:bg-amber-500
+                                      text-white px-5 py-2
+                                      rounded-lg text-sm
+                                      font-semibold">
+
+                                Raise Complaint
+
+                            </a>
+
+                        </div>
+
+
+                    {% endif %}
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="bg-slate-950 text-gray-400
+                   py-6 px-6 text-center text-xs
+                   border-t border-slate-900">
+
+        © {% now "Y" %} Sudarshan PG.
+        All rights reserved.
+
+    </footer>
+
+
+</body>
+
+</html>

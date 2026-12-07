@@ -1,0 +1,318 @@
+/* =========================================================
+   SUDARSHAN PG - ADDITIONAL SECTION STYLES
+   ========================================================= */
+
+/* ---------- Common Backgrounds ---------- */
+
+.bg-white {
+    background: #ffffff;
+}
+
+.bg-light {
+    background: #f4f7fb;
+}
+
+
+/* ---------- Container ---------- */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+
+/* ---------- Section ---------- */
+
+.section {
+    padding: 60px 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-top: 8px;
+    margin-bottom: 30px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* ---------- Badge ---------- */
+
+.badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #172554;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.highlight {
+    color: #2563eb;
+}
+
+
+/* =========================================================
+   ABOUT SECTION
+   ========================================================= */
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    align-items: center;
+}
+
+.feature-list {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.feature-list li {
+    margin-bottom: 12px;
+    font-size: 16px;
+    color: #334155;
+    line-height: 1.6;
+}
+
+.info-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(22, 101, 52, 0.08);
+}
+
+.box-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   FACILITIES
+   ========================================================= */
+
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.facility-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+    text-align: left;
+    transition: all 0.25s ease;
+}
+
+.facility-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-color: #dbeafe;
+}
+
+.card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.facility-card h3 {
+    color: #172554;
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.facility-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* =========================================================
+   PRICING
+   ========================================================= */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.pricing-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.25s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+}
+
+.pricing-card h3 {
+    color: #172554;
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+.price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+.price span {
+    font-size: 14px;
+    color: #777;
+    font-weight: 400;
+}
+
+.pricing-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.full-width {
+    width: 100%;
+    text-align: center;
+}
+
+
+/* =========================================================
+   CTA SECTION
+   ========================================================= */
+
+.cta-section {
+    background: #172554;
+    color: #ffffff;
+    padding: 55px 20px;
+}
+
+.cta-section h2 {
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.cta-section p {
+    color: #cbd5e1;
+    margin: 0 0 25px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   EMPTY MESSAGE
+   ========================================================= */
+
+.empty-msg {
+    color: #888;
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .section {
+        padding: 50px 20px;
+    }
+
+    .grid-2 {
+        gap: 30px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 45px 15px;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+    .cta-section {
+        padding: 45px 20px;
+    }
+
+    .cta-section h2 {
+        font-size: 24px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .section {
+        padding: 35px 12px;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+
+    .facilities-grid,
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .facility-card,
+    .pricing-card {
+        padding: 22px;
+    }
+
+    .price {
+        font-size: 28px;
+    }
+
+    .cta-section h2 {
+        font-size: 22px;
+    }
+
+}

@@ -1,0 +1,859 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Contact - Sudarshan PG</title>
+
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <script>
+
+        tailwind.config = {
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        brand: {
+
+                            blue: '#1E3A8A',
+
+                            green: '#10B981',
+
+                            dark: '#0F172A',
+
+                            light: '#F8FAFC'
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+
+    <!-- Your Static CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'pgmanagement/css/style.css' %}"
+    >
+
+
+    <style>
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            margin: 0;
+        }
+
+
+        .contact-card {
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .contact-card:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        .contact-icon {
+
+            width: 60px;
+            height: 60px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 25px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .contact-link {
+
+            text-decoration: none;
+
+            transition: color 0.2s ease;
+
+        }
+
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+
+        @media (max-width: 768px) {
+
+            .mobile-nav {
+
+                flex-direction: column;
+
+                gap: 12px;
+
+                padding-top: 12px;
+
+                padding-bottom: 12px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body
+    class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col"
+>
+
+
+<!-- =====================================================
+     NAVBAR
+     ===================================================== -->
+
+<nav
+    class="bg-white shadow-md sticky top-0 z-50"
+>
+
+    <div
+        class="
+            max-w-7xl
+            mx-auto
+            px-4
+            sm:px-6
+            lg:px-8
+            mobile-nav
+            flex
+            justify-between
+            items-center
+            min-h-16
+        "
+    >
+
+
+        <!-- LOGO -->
+
+        <a
+            href="{% url 'home' %}"
+            class="
+                text-2xl
+                font-bold
+                text-blue-900
+                flex
+                items-center
+                gap-2
+                no-underline
+            "
+        >
+
+            🏠
+
+            <span>
+                Sudarshan PG
+            </span>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <div
+            class="
+                hidden
+                md:flex
+                space-x-7
+                items-center
+                font-medium
+            "
+        >
+
+            <a
+                href="{% url 'home' %}"
+                class="hover:text-blue-600 transition"
+            >
+                Home
+            </a>
+
+
+            <a
+                href="{% url 'home' %}#about"
+                class="hover:text-blue-600 transition"
+            >
+                About
+            </a>
+
+
+            <a
+                href="{% url 'home' %}#facilities"
+                class="hover:text-blue-600 transition"
+            >
+                Facilities
+            </a>
+
+
+            <a
+                href="{% url 'home' %}#pricing"
+                class="hover:text-blue-600 transition"
+            >
+                Pricing
+            </a>
+
+
+            <a
+                href="{% url 'contact' %}"
+                class="
+                    text-blue-600
+                    font-semibold
+                "
+            >
+                Contact
+            </a>
+
+        </div>
+
+
+        <!-- USER ACTIONS -->
+
+        <div
+            class="
+                flex
+                items-center
+                space-x-2
+                sm:space-x-3
+            "
+        >
+
+
+            <!-- ADMIN -->
+
+            <a
+                href="/admin/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="
+                    hidden
+                    sm:inline-block
+                    px-3
+                    py-1.5
+                    border
+                    border-blue-900
+                    text-blue-900
+                    hover:bg-blue-900
+                    hover:text-white
+                    transition
+                    rounded-lg
+                    text-sm
+                    font-semibold
+                "
+            >
+                Admin Login
+            </a>
+
+
+            {% if user.is_authenticated %}
+
+
+                <!-- DASHBOARD -->
+
+                <a
+                    href="{% url 'user_dashboard' %}"
+                    class="
+                        px-3
+                        sm:px-4
+                        py-2
+                        bg-blue-900
+                        text-white
+                        rounded-lg
+                        hover:bg-blue-800
+                        transition
+                        text-sm
+                        font-semibold
+                    "
+                >
+                    Dashboard
+                </a>
+
+
+                <!-- LOGOUT -->
+
+                <a
+                    href="{% url 'user_logout' %}"
+                    class="
+                        px-3
+                        sm:px-4
+                        py-2
+                        border
+                        border-red-500
+                        text-red-500
+                        rounded-lg
+                        hover:bg-red-50
+                        transition
+                        text-sm
+                        font-semibold
+                    "
+                >
+                    Logout
+                </a>
+
+
+            {% else %}
+
+
+                <!-- USER LOGIN -->
+
+                <a
+                    href="{% url 'user_login' %}"
+                    class="
+                        px-3
+                        sm:px-4
+                        py-2
+                        bg-blue-900
+                        text-white
+                        rounded-lg
+                        hover:bg-blue-800
+                        transition
+                        text-sm
+                        font-semibold
+                    "
+                >
+                    Login
+                </a>
+
+
+                <!-- SIGNUP -->
+
+                <a
+                    href="{% url 'signup' %}"
+                    class="
+                        hidden
+                        sm:inline-block
+                        px-4
+                        py-2
+                        bg-green-600
+                        text-white
+                        rounded-lg
+                        hover:bg-green-500
+                        transition
+                        text-sm
+                        font-semibold
+                    "
+                >
+                    Sign Up
+                </a>
+
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     CONTACT SECTION
+     ===================================================== -->
+
+<main
+    class="
+        flex-1
+        pt-16
+        pb-16
+        px-5
+        sm:px-6
+        w-full
+    "
+>
+
+
+    <!-- HEADER -->
+
+    <div
+        class="
+            text-center
+            mb-12
+            max-w-3xl
+            mx-auto
+        "
+    >
+
+        <span
+            class="
+                inline-block
+                text-xs
+                font-bold
+                text-blue-900
+                uppercase
+                tracking-widest
+                bg-blue-100
+                px-3
+                py-1
+                rounded-full
+            "
+        >
+            CONTACT US
+        </span>
+
+
+        <h1
+            class="
+                text-4xl
+                md:text-5xl
+                font-extrabold
+                text-gray-900
+                mt-4
+            "
+        >
+            Get In Touch
+        </h1>
+
+
+        <p
+            class="
+                text-gray-600
+                mt-3
+                text-sm
+                md:text-base
+                max-w-xl
+                mx-auto
+                leading-relaxed
+            "
+        >
+
+            Have questions or need assistance?
+
+            Reach out to Sudarshan PG management
+            and we will be happy to help you.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         CONTACT CARDS
+         ================================================= -->
+
+    <div
+        class="
+            grid
+            grid-cols-1
+            md:grid-cols-3
+            gap-7
+            max-w-6xl
+            mx-auto
+            mb-14
+        "
+    >
+
+
+        <!-- ADDRESS -->
+
+        <div
+            class="
+                contact-card
+                bg-white
+                p-8
+                rounded-2xl
+                border
+                border-gray-200
+                shadow-sm
+                text-center
+                flex
+                flex-col
+                items-center
+            "
+        >
+
+            <div
+                class="
+                    contact-icon
+                    bg-blue-50
+                    text-blue-900
+                "
+            >
+                📍
+            </div>
+
+
+            <h3
+                class="
+                    text-xl
+                    font-bold
+                    text-gray-900
+                    mb-3
+                "
+            >
+                Address
+            </h3>
+
+
+            <p
+                class="
+                    text-gray-600
+                    text-sm
+                    leading-relaxed
+                "
+            >
+
+                {% if pg and pg.address %}
+
+                    {{ pg.address }}
+
+                {% else %}
+
+                    Sudarshan PG, Main Road
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+
+        <!-- PHONE -->
+
+        <div
+            class="
+                contact-card
+                bg-white
+                p-8
+                rounded-2xl
+                border
+                border-gray-200
+                shadow-sm
+                text-center
+                flex
+                flex-col
+                items-center
+            "
+        >
+
+            <div
+                class="
+                    contact-icon
+                    bg-green-50
+                    text-green-700
+                "
+            >
+                📞
+            </div>
+
+
+            <h3
+                class="
+                    text-xl
+                    font-bold
+                    text-gray-900
+                    mb-3
+                "
+            >
+                Phone
+            </h3>
+
+
+            {% if pg and pg.phone %}
+
+                <a
+                    href="tel:{{ pg.phone }}"
+                    class="
+                        contact-link
+                        text-gray-600
+                        hover:text-green-600
+                        text-sm
+                    "
+                >
+                    {{ pg.phone }}
+                </a>
+
+            {% else %}
+
+                <a
+                    href="tel:+919876543210"
+                    class="
+                        contact-link
+                        text-gray-600
+                        hover:text-green-600
+                        text-sm
+                    "
+                >
+                    +91 98765 43210
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- EMAIL -->
+
+        <div
+            class="
+                contact-card
+                bg-white
+                p-8
+                rounded-2xl
+                border
+                border-gray-200
+                shadow-sm
+                text-center
+                flex
+                flex-col
+                items-center
+            "
+        >
+
+            <div
+                class="
+                    contact-icon
+                    bg-purple-50
+                    text-purple-800
+                "
+            >
+                ✉️
+            </div>
+
+
+            <h3
+                class="
+                    text-xl
+                    font-bold
+                    text-gray-900
+                    mb-3
+                "
+            >
+                Email
+            </h3>
+
+
+            {% if pg and pg.email %}
+
+                <a
+                    href="mailto:{{ pg.email }}"
+                    class="
+                        contact-link
+                        text-gray-600
+                        hover:text-purple-700
+                        text-sm
+                        break-all
+                    "
+                >
+                    {{ pg.email }}
+                </a>
+
+            {% else %}
+
+                <a
+                    href="mailto:contact@sudarshanpg.com"
+                    class="
+                        contact-link
+                        text-gray-600
+                        hover:text-purple-700
+                        text-sm
+                        break-all
+                    "
+                >
+                    contact@sudarshanpg.com
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         CALL TO ACTION
+         ================================================= -->
+
+    <div
+        class="
+            bg-gradient-to-r
+            from-slate-900
+            via-blue-950
+            to-slate-900
+            text-white
+            rounded-2xl
+            p-8
+            md:p-12
+            text-center
+            shadow-lg
+            max-w-4xl
+            mx-auto
+        "
+    >
+
+        <h2
+            class="
+                text-2xl
+                md:text-3xl
+                font-extrabold
+                mb-3
+            "
+        >
+            Looking for a Room?
+        </h2>
+
+
+        <p
+            class="
+                text-gray-300
+                text-sm
+                md:text-base
+                max-w-xl
+                mx-auto
+                mb-7
+                leading-relaxed
+            "
+        >
+
+            Contact Sudarshan PG management
+            to check the latest room availability,
+            facilities and pricing.
+
+        </p>
+
+
+        <div
+            class="
+                flex
+                flex-col
+                sm:flex-row
+                justify-center
+                items-center
+                gap-3
+            "
+        >
+
+
+            <a
+                href="{% url 'home' %}#pricing"
+                class="
+                    inline-block
+                    bg-blue-600
+                    hover:bg-blue-500
+                    text-white
+                    font-semibold
+                    px-8
+                    py-3.5
+                    rounded-xl
+                    shadow-md
+                    transition
+                "
+            >
+                Check Room Availability
+            </a>
+
+
+            {% if pg and pg.phone %}
+
+                <a
+                    href="tel:{{ pg.phone }}"
+                    class="
+                        inline-block
+                        bg-white
+                        text-blue-950
+                        hover:bg-gray-100
+                        font-semibold
+                        px-8
+                        py-3.5
+                        rounded-xl
+                        shadow-md
+                        transition
+                    "
+                >
+                    📞 Call Us
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+
+<footer
+    class="
+        bg-black
+        text-gray-400
+        py-8
+        px-6
+        text-center
+        text-xs
+        border-t
+        border-slate-900
+        w-full
+    "
+>
+
+    <p>
+
+        © {% now "Y" %}
+
+        Sudarshan PG.
+
+        All rights reserved.
+
+    </p>
+
+</footer>
+
+
+</body>
+</html>

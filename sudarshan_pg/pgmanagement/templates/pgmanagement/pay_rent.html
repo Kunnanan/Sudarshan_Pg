@@ -1,0 +1,394 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Pay Rent - Sudarshan PG</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+
+<body class="bg-gray-50 text-gray-800">
+
+
+<!-- NAVBAR -->
+
+<nav class="bg-white shadow-md">
+
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+
+        <a href="{% url 'home' %}"
+           class="text-xl font-bold text-blue-900">
+
+            🏠 Sudarshan PG
+
+        </a>
+
+        <div class="flex gap-3">
+
+            <a href="{% url 'user_dashboard' %}"
+               class="px-4 py-2 bg-blue-900 text-white rounded-lg">
+
+                Dashboard
+
+            </a>
+
+            <a href="{% url 'user_logout' %}"
+               class="px-4 py-2 border border-red-500 text-red-500 rounded-lg">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- MAIN -->
+
+<main class="max-w-2xl mx-auto px-5 py-10">
+
+
+    <div class="bg-white rounded-2xl shadow-md border p-6 md:p-8">
+
+
+        <h1 class="text-2xl font-bold text-blue-900 text-center mb-2">
+
+            Pay Your Rent
+
+        </h1>
+
+
+        <p class="text-center text-gray-500 mb-8">
+
+            Complete your monthly rent payment securely.
+
+        </p>
+
+
+
+        <!-- TENANT DETAILS -->
+
+        {% if tenant %}
+
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-5 mb-6">
+
+            <h2 class="font-bold text-blue-900 mb-4">
+
+                Tenant Details
+
+            </h2>
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+
+                <div>
+
+                    <span class="text-gray-500">
+                        Name
+                    </span>
+
+                    <p class="font-semibold">
+                        {{ tenant.name }}
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span class="text-gray-500">
+                        Email
+                    </span>
+
+                    <p class="font-semibold break-all">
+                        {{ tenant.email }}
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span class="text-gray-500">
+                        Phone
+                    </span>
+
+                    <p class="font-semibold">
+                        {{ tenant.phone }}
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span class="text-gray-500">
+                        Room
+                    </span>
+
+                    <p class="font-semibold">
+
+                        {% if tenant.room %}
+
+                            {{ tenant.room.room_number }}
+
+                        {% else %}
+
+                            Not Assigned
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- RENT AMOUNT -->
+
+        <div class="bg-green-50 border border-green-200 rounded-xl p-5 mb-6 text-center">
+
+            <p class="text-sm text-gray-600">
+
+                Monthly Rent
+
+            </p>
+
+
+            <p class="text-3xl font-bold text-green-700 mt-1">
+
+                ₹{{ tenant.rent_amount }}
+
+            </p>
+
+        </div>
+
+
+
+        <!-- UPI QR -->
+
+        {% if tenant and tenant.rent_amount %}
+
+        <div class="bg-gray-50 p-6 rounded-xl border mb-6 text-center">
+
+            <h3 class="text-sm font-bold text-gray-700 uppercase mb-4">
+
+                Scan UPI QR Code to Pay
+
+            </h3>
+
+
+            <!--
+                IMPORTANT:
+                Replace sudarshanpg@upi with your real UPI ID.
+            -->
+
+            <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi%3A%2F%2Fpay%3Fpa%3Dsudarshanpg%40upi%26pn%3DSudarshan%2520PG%26am%3D{{ tenant.rent_amount }}%26cu%3DINR"
+                alt="Sudarshan PG UPI Payment QR Code"
+                class="mx-auto rounded-xl shadow-md border p-2 bg-white"
+                width="250"
+                height="250"
+            >
+
+
+            <p class="text-sm text-gray-600 mt-4">
+
+                Scan using
+
+                <strong>
+                    Google Pay, PhonePe, Paytm
+                </strong>
+
+                or another UPI app.
+
+            </p>
+
+
+            <p class="text-xs text-gray-500 mt-2">
+
+                UPI ID:
+
+                <strong>
+                    sudarshanpg@upi
+                </strong>
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- PAYMENT FORM -->
+
+        <form method="POST"
+              action="{% url 'initiate_payment' %}"
+              class="space-y-5">
+
+            {% csrf_token %}
+
+
+            <!-- AMOUNT -->
+
+            <div>
+
+                <label
+                    for="amount"
+                    class="block text-sm font-semibold mb-2">
+
+                    Payment Amount (₹)
+
+                </label>
+
+
+                <input
+                    id="amount"
+                    type="number"
+                    name="amount"
+                    value="{{ tenant.rent_amount }}"
+                    min="1"
+                    step="0.01"
+                    required
+                    class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+
+            </div>
+
+
+
+            <!-- PAYMENT METHOD -->
+
+            <div>
+
+                <label
+                    for="payment_method"
+                    class="block text-sm font-semibold mb-2">
+
+                    Payment Method
+
+                </label>
+
+
+                <select
+                    id="payment_method"
+                    name="payment_method"
+                    required
+                    class="w-full p-3 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+
+                    <option value="UPI" selected>
+                        UPI / QR Code
+                    </option>
+
+                    <option value="Bank Transfer">
+                        Net Banking
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- TRANSACTION ID -->
+
+            <div>
+
+                <label
+                    for="transaction_id"
+                    class="block text-sm font-semibold mb-2">
+
+                    UPI / Transaction ID
+
+                </label>
+
+
+                <input
+                    id="transaction_id"
+                    type="text"
+                    name="transaction_id"
+                    placeholder="Enter transaction ID after payment"
+                    class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+
+
+                <p class="text-xs text-gray-500 mt-1">
+
+                    Enter the transaction ID shown in your UPI app after completing the payment.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="w-full bg-blue-900 text-white font-semibold py-3 rounded-lg hover:bg-blue-800 transition"
+            >
+
+                Send OTP & Complete Payment
+
+            </button>
+
+
+        </form>
+
+
+
+        <!-- BACK -->
+
+        <div class="text-center mt-6">
+
+            <a
+                href="{% url 'user_dashboard' %}"
+                class="text-blue-700 hover:underline"
+            >
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+
+<footer class="text-center text-gray-500 text-sm py-6">
+
+    © {% now "Y" %} Sudarshan PG. All Rights Reserved.
+
+</footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,821 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Complaints - Sudarshan PG</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'pgmanagement/css/style.css' %}"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #111827;
+        }
+
+        /* =========================
+           NAVBAR
+           ========================= */
+
+        .complaint-navbar {
+            background: #123b7a;
+            color: white;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+        }
+
+        .complaint-logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .complaint-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .complaint-nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .complaint-nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            padding: 9px 15px;
+            border-radius: 7px;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c !important;
+            text-decoration: none !important;
+        }
+
+
+        /* =========================
+           MAIN CONTAINER
+           ========================= */
+
+        .complaint-container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+
+        /* =========================
+           CARD
+           ========================= */
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.07);
+
+            margin-bottom: 25px;
+        }
+
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: #123b7a;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #123b7a;
+        }
+
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           DJANGO MESSAGES
+           ========================= */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .message.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+
+        /* =========================
+           FORM
+           ========================= */
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+            color: #374151;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+
+            margin-bottom: 20px;
+
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+
+            background: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+
+        /* =========================
+           SUBMIT BUTTON
+           ========================= */
+
+        .submit-button {
+            border: none;
+
+            background: #2563eb;
+            color: white;
+
+            padding: 13px 25px;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .submit-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================
+           COMPLAINT HISTORY
+           ========================= */
+
+        .complaint {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 0;
+        }
+
+        .complaint:last-child {
+            border-bottom: none;
+        }
+
+        .complaint-title {
+            font-size: 18px;
+            color: #123b7a;
+            margin-bottom: 10px;
+        }
+
+        .complaint-description {
+            margin: 10px 0;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        .complaint-info {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           STATUS
+           ========================= */
+
+        .status {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 6px 12px;
+
+            border-radius: 15px;
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status.in-progress {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status.resolved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+
+        /* =========================
+           ADMIN REPLY
+           ========================= */
+
+        .reply {
+            margin-top: 15px;
+
+            background: #f3f4f6;
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            border-left: 4px solid #2563eb;
+
+            color: #374151;
+
+            line-height: 1.6;
+        }
+
+        .reply-title {
+            font-weight: bold;
+            color: #123b7a;
+            margin-bottom: 6px;
+        }
+
+
+        /* =========================
+           BACK BUTTON
+           ========================= */
+
+        .back {
+            display: inline-block;
+
+            margin-top: 20px;
+
+            text-decoration: none;
+
+            color: #2563eb;
+
+            font-weight: 600;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           EMPTY STATE
+           ========================= */
+
+        .empty-state {
+            text-align: center;
+
+            padding: 30px 10px;
+
+            color: #6b7280;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+
+        /* =========================
+           FOOTER
+           ========================= */
+
+        .complaint-footer {
+            text-align: center;
+
+            padding: 25px 20px;
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           MOBILE
+           ========================= */
+
+        @media (max-width: 768px) {
+
+            .complaint-navbar {
+                padding: 15px 20px;
+
+                flex-direction: column;
+
+                gap: 12px;
+            }
+
+            .complaint-nav-links {
+                gap: 12px;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .complaint-container {
+                width: 94%;
+
+                margin: 25px auto;
+            }
+
+            .card {
+                padding: 22px 18px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+     ========================= -->
+
+<nav class="complaint-navbar">
+
+    <div class="complaint-logo">
+        Sudarshan PG
+    </div>
+
+
+    <div class="complaint-nav-links">
+
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+
+        <a href="{% url 'user_dashboard' %}">
+            Dashboard
+        </a>
+
+        <a
+            href="{% url 'user_logout' %}"
+            class="logout-btn"
+        >
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     MAIN
+     ========================= -->
+
+<div class="complaint-container">
+
+
+    <!-- =========================
+         DJANGO MESSAGES
+         ========================= -->
+
+    {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+                <div class="message
+                    {% if message.tags %}
+                        {{ message.tags }}
+                    {% else %}
+                        success
+                    {% endif %}
+                ">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+
+    <!-- =========================
+         SUBMIT COMPLAINT
+         ========================= -->
+
+    <div class="card">
+
+        <h1>
+            Submit a Complaint
+        </h1>
+
+        <p class="subtitle">
+
+            Tell us about any problem
+            you are facing in the PG.
+            Our management team will review
+            your complaint.
+
+        </p>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- TITLE -->
+
+            <label for="title">
+                Complaint Title
+            </label>
+
+            <input
+                id="title"
+                type="text"
+                name="title"
+                placeholder="Example: Water problem in bathroom"
+                maxlength="200"
+                required
+            >
+
+
+            <!-- CATEGORY -->
+
+            <label for="category">
+                Category
+            </label>
+
+            <select
+                id="category"
+                name="category"
+                required
+            >
+
+                <option value="">
+                    Select category
+                </option>
+
+                <option value="Room">
+                    Room
+                </option>
+
+                <option value="Food">
+                    Food
+                </option>
+
+                <option value="Cleaning">
+                    Cleaning
+                </option>
+
+                <option value="Electricity">
+                    Electricity
+                </option>
+
+                <option value="Water">
+                    Water
+                </option>
+
+                <option value="WiFi">
+                    WiFi
+                </option>
+
+                <option value="Maintenance">
+                    Maintenance
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <!-- PRIORITY -->
+
+            <label for="priority">
+                Priority
+            </label>
+
+            <select
+                id="priority"
+                name="priority"
+                required
+            >
+
+                <option value="Low">
+                    Low
+                </option>
+
+                <option
+                    value="Medium"
+                    selected
+                >
+                    Medium
+                </option>
+
+                <option value="High">
+                    High
+                </option>
+
+                <option value="Urgent">
+                    Urgent
+                </option>
+
+            </select>
+
+
+            <!-- DESCRIPTION -->
+
+            <label for="description">
+                Complaint Details
+            </label>
+
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Describe your problem..."
+                required
+            ></textarea>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="submit-button"
+            >
+                Submit Complaint
+            </button>
+
+
+        </form>
+
+
+        <a
+            href="{% url 'user_dashboard' %}"
+            class="back"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+
+    <!-- =========================
+         COMPLAINT HISTORY
+         ========================= -->
+
+    <div class="card">
+
+        <h2>
+            My Complaints
+        </h2>
+
+
+        {% if complaints %}
+
+
+            {% for complaint in complaints %}
+
+                <div class="complaint">
+
+
+                    <!-- TITLE -->
+
+                    <div class="complaint-title">
+
+                        <strong>
+                            {{ complaint.title }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <p class="complaint-description">
+
+                        {{ complaint.description }}
+
+                    </p>
+
+
+                    <!-- DETAILS -->
+
+                    <div class="complaint-info">
+
+                        <strong>
+                            Category:
+                        </strong>
+
+                        {{ complaint.category }}
+
+                        &nbsp; | &nbsp;
+
+                        <strong>
+                            Priority:
+                        </strong>
+
+                        {{ complaint.priority }}
+
+                        <br>
+
+                        <strong>
+                            Submitted:
+                        </strong>
+
+                        {{ complaint.created_at|date:"d M Y, h:i A" }}
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    {% with status=complaint.status|lower %}
+
+                        <span
+                            class="status
+                            {% if status == 'pending' %}
+                                pending
+                            {% elif status == 'in progress' %}
+                                in-progress
+                            {% elif status == 'resolved' %}
+                                resolved
+                            {% elif status == 'rejected' %}
+                                rejected
+                            {% else %}
+                                pending
+                            {% endif %}
+                            "
+                        >
+
+                            {{ complaint.status }}
+
+                        </span>
+
+                    {% endwith %}
+
+
+                    <!-- ADMIN REPLY -->
+
+                    {% if complaint.admin_reply %}
+
+                        <div class="reply">
+
+                            <div class="reply-title">
+                                Admin Reply
+                            </div>
+
+                            {{ complaint.admin_reply }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    📋
+                </div>
+
+                <p>
+                    You haven't submitted
+                    any complaints yet.
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================
+     FOOTER
+     ========================= -->
+
+<footer class="complaint-footer">
+
+    © 2026 Sudarshan PG.
+    All Rights Reserved.
+
+</footer>
+
+
+</body>
+
+</html>

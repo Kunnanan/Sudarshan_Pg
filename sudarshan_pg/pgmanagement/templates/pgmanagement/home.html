@@ -1,0 +1,667 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sudarshan PG - Your Comfortable Stay</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+          href="{% static 'pgmanagement/css/style.css' %}">
+
+    <style>
+        /* ================= ROOM PRICING CARDS ================= */
+
+        .room-price-card {
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .room-price-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,.12);
+        }
+
+        /* BLINKING PRICE */
+
+        .room-price-amount {
+            animation: priceBlink 1.5s ease-in-out infinite;
+            transform-origin: left center;
+        }
+
+        @keyframes priceBlink {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .55;
+                transform: scale(1.06);
+            }
+        }
+
+
+        /* ================= FACILITIES POP ANIMATION ================= */
+
+        .facility-card {
+            animation: facilityPop 2s ease-in-out infinite;
+            transition: box-shadow .3s ease, border-color .3s ease;
+            will-change: transform, opacity;
+        }
+
+        @keyframes facilityPop {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.045);
+                opacity: .82;
+            }
+        }
+
+        .facility-card:hover {
+            box-shadow: 0 15px 30px rgba(0,0,0,.15);
+            border-color: #93c5fd;
+        }
+
+        /* Different timing for each facility card */
+
+        .facility-card:nth-child(2) {
+            animation-delay: .2s;
+        }
+
+        .facility-card:nth-child(3) {
+            animation-delay: .4s;
+        }
+
+        .facility-card:nth-child(4) {
+            animation-delay: .6s;
+        }
+
+        .facility-card:nth-child(5) {
+            animation-delay: .8s;
+        }
+
+        .facility-card:nth-child(6) {
+            animation-delay: 1s;
+        }
+
+        .facility-card:nth-child(7) {
+            animation-delay: 1.2s;
+        }
+
+        .facility-card:nth-child(8) {
+            animation-delay: 1.4s;
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        .enquire-btn {
+            transition: .3s ease;
+        }
+
+        .enquire-btn:hover {
+            background: #142b68;
+            transform: scale(1.03);
+        }
+
+
+        /* ================= REDUCED MOTION ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            .room-price-amount,
+            .facility-card {
+                animation: none;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="bg-white shadow-md fixed w-full top-0 z-50">
+
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+
+        <a href="{% url 'home' %}"
+           class="text-2xl font-bold text-blue-900">
+            🏠 Sudarshan PG
+        </a>
+
+        <div class="hidden md:flex space-x-8 items-center font-medium">
+
+            <a href="{% url 'home' %}" class="hover:text-blue-600">Home</a>
+
+            <a href="{% url 'home' %}#about" class="hover:text-blue-600">About</a>
+
+            <a href="{% url 'home' %}#facilities" class="hover:text-blue-600">Facilities</a>
+
+            <a href="{% url 'home' %}#pricing" class="hover:text-blue-600">Pricing</a>
+
+            <a href="{% url 'contact' %}" class="hover:text-blue-600">Contact</a>
+
+        </div>
+
+        <div class="flex items-center gap-3">
+
+            <a href="/admin/"
+               target="_blank"
+               class="hidden sm:block border border-blue-900 text-blue-900 px-3 py-2 rounded-lg">
+                Admin Login
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'user_dashboard' %}"
+                   class="bg-blue-900 text-white px-4 py-2 rounded-lg">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'user_logout' %}"
+                   class="text-red-600">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'user_login' %}"
+                   class="bg-blue-900 text-white px-4 py-2 rounded-lg">
+                    User Login
+                </a>
+
+                <a href="{% url 'signup' %}"
+                   class="hidden sm:block bg-green-600 text-white px-4 py-2 rounded-lg">
+                    Sign Up
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white text-center pt-32 pb-20 px-6">
+
+    <div class="max-w-4xl mx-auto">
+
+        <span class="bg-blue-800 text-blue-200 px-4 py-2 rounded-full text-sm">
+            Affordable PG Accommodation
+        </span>
+
+        <h1 class="text-4xl md:text-6xl font-extrabold mt-6 mb-5">
+            Your Comfortable Stay at
+            <span class="text-green-400">Sudarshan PG</span>
+        </h1>
+
+        <p class="text-gray-300 text-lg mb-8">
+            Safe, clean and affordable accommodation
+            with all essential facilities for students
+            and working professionals.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4">
+
+            <a href="#pricing"
+               class="bg-blue-600 hover:bg-blue-500 px-6 py-3 rounded-lg font-semibold">
+                View Rooms & Pricing
+            </a>
+
+            <a href="#facilities"
+               class="bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-semibold">
+                View Facilities
+            </a>
+
+            <a href="{% url 'contact' %}"
+               class="border border-white px-6 py-3 rounded-lg">
+                Contact Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="py-16 px-6 bg-white">
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+
+        <div>
+
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                Stay Comfortable. Stay Connected.
+            </h2>
+
+            <p class="text-gray-600 leading-relaxed mb-6">
+                Sudarshan PG offers modern, fully-equipped rooms
+                tailored to fit your lifestyle and budget.
+
+                Whether you are a student or working professional,
+                we prioritize safety, hygiene and convenience.
+            </p>
+
+            <ul class="space-y-3 text-gray-700">
+                <li>✓ Clean and well-maintained rooms</li>
+                <li>✓ High-speed Wi-Fi and 24/7 security</li>
+                <li>✓ Comfortable accommodation</li>
+                <li>✓ Affordable monthly rent</li>
+            </ul>
+
+        </div>
+
+        <div class="bg-gradient-to-br from-green-50 to-blue-50 p-10 rounded-2xl text-center">
+
+            <div class="text-6xl mb-4">🏠</div>
+
+            <h3 class="text-2xl font-bold mb-3">
+                Make Yourself at Home
+            </h3>
+
+            <p class="text-gray-600">
+                A peaceful environment equipped with
+                everything you need for work and relaxation.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FACILITIES ================= -->
+
+<section id="facilities" class="py-16 px-6 bg-gray-50">
+
+    <div class="max-w-6xl mx-auto text-center mb-12">
+
+        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm">
+            ✨ Premium Facilities
+        </span>
+
+        <h2 class="text-3xl md:text-4xl font-bold mt-5 mb-3">
+            Our Facilities
+        </h2>
+
+        <p class="text-gray-600">
+            Everything you need for a safe and comfortable stay.
+        </p>
+
+    </div>
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        {% if facilities %}
+
+            {% for facility in facilities %}
+
+                <div class="facility-card bg-white p-6 rounded-2xl border shadow-sm text-center">
+
+                    <div class="text-4xl mb-4">
+                        {% if facility.icon %}
+                            {{ facility.icon }}
+                        {% else %}
+                            ⭐
+                        {% endif %}
+                    </div>
+
+                    <h3 class="font-bold text-lg mb-2">
+                        {{ facility.name }}
+                    </h3>
+
+                    <p class="text-gray-600 text-sm">
+                        {{ facility.description }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <!-- DEFAULT FACILITIES -->
+
+            <div class="facility-card bg-white p-6 rounded-2xl border shadow-sm text-center">
+                <div class="text-4xl mb-4">📶</div>
+                <h3 class="font-bold text-lg mb-2">High-Speed Wi-Fi</h3>
+                <p class="text-gray-600 text-sm">Fast and reliable internet.</p>
+            </div>
+
+            <div class="facility-card bg-white p-6 rounded-2xl border shadow-sm text-center">
+                <div class="text-4xl mb-4">⚡</div>
+                <h3 class="font-bold text-lg mb-2">24/7 Electricity</h3>
+                <p class="text-gray-600 text-sm">Uninterrupted power supply.</p>
+            </div>
+
+            <div class="facility-card bg-white p-6 rounded-2xl border shadow-sm text-center">
+                <div class="text-4xl mb-4">🚰</div>
+                <h3 class="font-bold text-lg mb-2">Drinking Water</h3>
+                <p class="text-gray-600 text-sm">Clean drinking water.</p>
+            </div>
+
+            <div class="facility-card bg-white p-6 rounded-2xl border shadow-sm text-center">
+                <div class="text-4xl mb-4">🔒</div>
+                <h3 class="font-bold text-lg mb-2">Security</h3>
+                <p class="text-gray-600 text-sm">Safe living environment.</p>
+            </div>
+
+            <div class="facility-card bg-white p-6 rounded-2xl border shadow-sm text-center">
+                <div class="text-4xl mb-4">🧺</div>
+                <h3 class="font-bold text-lg mb-2">Washing Machine</h3>
+                <p class="text-gray-600 text-sm">Convenient washing facility.</p>
+            </div>
+
+            <div class="facility-card bg-white p-6 rounded-2xl border shadow-sm text-center">
+                <div class="text-4xl mb-4">📺</div>
+                <h3 class="font-bold text-lg mb-2">Smart TV</h3>
+                <p class="text-gray-600 text-sm">Entertainment facility.</p>
+            </div>
+
+            <div class="facility-card bg-white p-6 rounded-2xl border shadow-sm text-center">
+                <div class="text-4xl mb-4">🧹</div>
+                <h3 class="font-bold text-lg mb-2">Housekeeping</h3>
+                <p class="text-gray-600 text-sm">Clean rooms and common areas.</p>
+            </div>
+
+            <div class="facility-card bg-white p-6 rounded-2xl border shadow-sm text-center">
+                <div class="text-4xl mb-4">🌿</div>
+                <h3 class="font-bold text-lg mb-2">Balcony</h3>
+                <p class="text-gray-600 text-sm">Comfortable balcony space.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- ================= ROOM PLANS & PRICING ================= -->
+
+<section id="pricing" class="py-16 px-6 bg-white">
+
+    <div class="max-w-6xl mx-auto text-center mb-12">
+
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+            Room Plans &amp; Pricing
+        </h2>
+
+        <p class="text-gray-600 text-lg">
+            Choose the room-sharing option that fits your budget.
+        </p>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- 2 SHARING -->
+
+        <div class="room-price-card bg-white rounded-2xl border-2 border-blue-600 shadow-md p-8 flex flex-col justify-between">
+
+            <div>
+
+                <h3 class="text-2xl font-bold text-gray-900 mb-5">
+                    2 Sharing 🛏️ 🛏️
+                </h3>
+
+                <div class="room-price-amount text-4xl font-extrabold text-blue-900 mb-6">
+                    ₹10000
+                    <span class="text-base font-normal text-gray-500">/ month</span>
+                </div>
+
+                <ul class="text-gray-700 space-y-3 mb-8">
+                    <li>✓ Bed &amp; Mattress</li>
+                    <li>✓ High-Speed Wi-Fi</li>
+                    <li>✓ Smart TV</li>
+                    <li>✓ Washing Machine</li>
+                    <li>✓ 24/7 Electricity</li>
+                    <li>✓ Clean Bathroom</li>
+                    <li>✓ Drinking Water</li>
+                    <li>✓ Security</li>
+                </ul>
+
+            </div>
+
+            <a href="{% url 'contact' %}"
+               class="enquire-btn block text-center bg-blue-900 text-white font-semibold py-4 rounded-lg">
+                Enquire Now
+            </a>
+
+        </div>
+
+
+        <!-- 3 SHARING -->
+
+        <div class="room-price-card bg-white rounded-2xl border border-gray-200 shadow-sm p-8 flex flex-col justify-between">
+
+            <div>
+
+                <h3 class="text-2xl font-bold text-gray-900 mb-5">
+                    3 Sharing 🛏️ 🛏️ 🛏️
+                </h3>
+
+                <div class="room-price-amount text-4xl font-extrabold text-blue-900 mb-6">
+                    ₹8500
+                    <span class="text-base font-normal text-gray-500">/ month</span>
+                </div>
+
+                <ul class="text-gray-700 space-y-3 mb-8">
+                    <li>✓ Bed &amp; Mattress</li>
+                    <li>✓ High-Speed Wi-Fi</li>
+                    <li>✓ Washing Machine</li>
+                    <li>✓ 24/7 Electricity</li>
+                    <li>✓ Clean Bathroom</li>
+                    <li>✓ Balcony</li>
+                    <li>✓ Drinking Water</li>
+                    <li>✓ Security</li>
+                </ul>
+
+            </div>
+
+            <a href="{% url 'contact' %}"
+               class="enquire-btn block text-center bg-blue-900 text-white font-semibold py-4 rounded-lg">
+                Enquire Now
+            </a>
+
+        </div>
+
+
+        <!-- 4 SHARING -->
+
+        <div class="room-price-card bg-white rounded-2xl border border-gray-200 shadow-sm p-8 flex flex-col justify-between">
+
+            <div>
+
+                <h3 class="text-2xl font-bold text-gray-900 mb-5">
+                    4 Sharing 🛏️ 🛏️ 🛏️ 🛏️
+                </h3>
+
+                <div class="room-price-amount text-4xl font-extrabold text-blue-900 mb-6">
+                    ₹7000
+                    <span class="text-base font-normal text-gray-500">/ month</span>
+                </div>
+
+                <ul class="text-gray-700 space-y-3 mb-8">
+                    <li>✓ Bed &amp; Mattress</li>
+                    <li>✓ High-Speed Wi-Fi</li>
+                    <li>✓ Washing Machine</li>
+                    <li>✓ 24/7 Electricity</li>
+                    <li>✓ Clean Bathroom</li>
+                    <li>✓ Drinking Water</li>
+                    <li>✓ Security</li>
+                </ul>
+
+            </div>
+
+            <a href="{% url 'contact' %}"
+               class="enquire-btn block text-center bg-blue-900 text-white font-semibold py-4 rounded-lg">
+                Enquire Now
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WHY CHOOSE US ================= -->
+
+<section class="bg-slate-950 text-white py-16 px-6">
+
+    <div class="max-w-6xl mx-auto text-center mb-12">
+
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">
+            Why Choose Sudarshan PG?
+        </h2>
+
+        <p class="text-gray-400">
+            Comfort, convenience and a hassle-free living experience.
+        </p>
+
+    </div>
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <div class="bg-slate-900 p-6 rounded-xl text-center">
+            <div class="text-3xl mb-3">💰</div>
+            <h3 class="font-bold mb-2">Affordable Pricing</h3>
+            <p class="text-gray-400 text-sm">Best pricing without hidden charges.</p>
+        </div>
+
+        <div class="bg-slate-900 p-6 rounded-xl text-center">
+            <div class="text-3xl mb-3">📶</div>
+            <h3 class="font-bold mb-2">Connected Living</h3>
+            <p class="text-gray-400 text-sm">Reliable high-speed Wi-Fi.</p>
+        </div>
+
+        <div class="bg-slate-900 p-6 rounded-xl text-center">
+            <div class="text-3xl mb-3">🧹</div>
+            <h3 class="font-bold mb-2">Clean & Hygienic</h3>
+            <p class="text-gray-400 text-sm">Clean rooms and common spaces.</p>
+        </div>
+
+        <div class="bg-slate-900 p-6 rounded-xl text-center">
+            <div class="text-3xl mb-3">🔐</div>
+            <h3 class="font-bold mb-2">Safe Environment</h3>
+            <p class="text-gray-400 text-sm">A secure and comfortable environment.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="bg-black text-gray-400 py-12 px-6 text-sm">
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div>
+
+            <h3 class="text-white font-bold text-lg mb-3">
+                Sudarshan PG
+            </h3>
+
+            <p class="text-xs leading-relaxed">
+                Comfortable, affordable and convenient PG accommodation
+                for students and working professionals.
+            </p>
+
+            <div class="text-xs text-blue-400 mt-3">
+                Quality Living • Affordable Pricing
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <h4 class="text-white font-semibold mb-3">
+                Quick Links
+            </h4>
+
+            <ul class="space-y-2 text-xs">
+
+                <li><a href="{% url 'home' %}" class="hover:text-white">Home</a></li>
+
+                <li><a href="{% url 'home' %}#about" class="hover:text-white">About</a></li>
+
+                <li><a href="{% url 'home' %}#facilities" class="hover:text-white">Facilities</a></li>
+
+                <li><a href="{% url 'home' %}#pricing" class="hover:text-white">Pricing</a></li>
+
+                <li><a href="{% url 'contact' %}" class="hover:text-white">Contact</a></li>
+
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h4 class="text-white font-semibold mb-3">
+                Login & Contact
+            </h4>
+
+            <ul class="space-y-2 text-xs mb-4">
+
+                <li><a href="/admin/" class="hover:text-white">Admin Login</a></li>
+
+                <li><a href="{% url 'user_login' %}" class="hover:text-white">User Login</a></li>
+
+                <li><a href="{% url 'signup' %}" class="hover:text-white">Sign Up</a></li>
+
+            </ul>
+
+            {% if pg %}
+
+                {% if pg.phone %}
+                    <p class="text-xs">📞 {{ pg.phone }}</p>
+                {% endif %}
+
+                {% if pg.email %}
+                    <p class="text-xs">✉ {{ pg.email }}</p>
+                {% endif %}
+
+            {% else %}
+
+                <p class="text-xs">📞 Contact PG Management</p>
+                <p class="text-xs">✉ Contact us for assistance</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="text-center mt-12 border-t border-gray-900 pt-6 text-xs">
+        © {% now "Y" %} Sudarshan PG. All rights reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+django
+numpy
+pandas 
+
+Django
+Pillow
+django-environ
+psycopg[binary]
+django-crispy-forms
+crispy-bootstrap5
+djangorestframework
+django-cors-headerspython 
